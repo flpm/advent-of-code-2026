@@ -1,11 +1,11 @@
 with open("./input.txt") as fp:
     code = fp.read().strip()
 
-
-colors = "roygbv"
+COLORS = "roygbv"
 
 
 def compute(code, colors):
+    """Compute the distance for the code, given the color order"""
     roll = current = 0
     base = len(colors)
     for value in (colors.index(i) for i in code):
@@ -16,9 +16,9 @@ def compute(code, colors):
 
 
 # first problem
-print(compute(code, colors))  # 3963
+print(compute(code, COLORS))  # 3963
 
 # second problem
 print(
-    compute(sorted(code, key=lambda x: [colors[0], *colors[-1:0:-1]].index(x)), colors)
+    compute(sorted(code, key=lambda x: [COLORS[0], *COLORS[-1:0:-1]].index(x)), COLORS)
 )  # 6427
